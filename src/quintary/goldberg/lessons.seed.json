@@ -1,0 +1,192 @@
+{
+  "$schema": "quintary.curriculum.seed/1",
+  "seedLock": true,
+  "seedVersion": 1,
+  "academicTargets": {
+    "current": "10th-grade STEM + languages (bio, chem, math, English, French)",
+    "university": ["STAPS", "Sorbonne Université", "Université Paris-Saclay"],
+    "universityPath": "European sports science / physiotherapy / precision human science",
+    "career": "football physiotherapy & sports data analytics"
+  },
+  "athleticContext": {
+    "endurance": [
+      "10 km",
+      "21.1 km half-marathon",
+      "full marathon 23 May 2027 (target ≈ 5:30/km)",
+      "long-term IRONMAN 70.3 & 140.6"
+    ],
+    "footballIQ": ["inverted right-back", "box-to-box", "late box runs"]
+  },
+  "topicSlotCount": 97,
+  "lessons": [
+    {
+      "index": 1,
+      "title": "Cellular Respiration & Bioenergetics",
+      "slots": [
+        { "id": "l01s01", "title": "TODO_TITLE" },
+        { "id": "l01s02", "title": "TODO_TITLE" },
+        { "id": "l01s03", "title": "TODO_TITLE" },
+        { "id": "l01s04", "title": "TODO_TITLE" },
+        { "id": "l01s05", "title": "TODO_TITLE" },
+        { "id": "l01s06", "title": "TODO_TITLE" },
+        { "id": "l01s07", "title": "TODO_TITLE" },
+        { "id": "l01s08", "title": "TODO_TITLE" }
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Neurobiology & Synaptic Signaling",
+      "slots": [
+        { "id": "l02s01", "title": "TODO_TITLE" },
+        { "id": "l02s02", "title": "TODO_TITLE" },
+        { "id": "l02s03", "title": "TODO_TITLE" },
+        { "id": "l02s04", "title": "TODO_TITLE" },
+        { "id": "l02s05", "title": "TODO_TITLE" },
+        { "id": "l02s06", "title": "TODO_TITLE" },
+        { "id": "l02s07", "title": "TODO_TITLE" },
+        { "id": "l02s08", "title": "TODO_TITLE" }
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Renal Physiology & Acid-Base Balance",
+      "slots": [
+        { "id": "l03s01", "title": "TODO_TITLE" },
+        { "id": "l03s02", "title": "TODO_TITLE" },
+        { "id": "l03s03", "title": "TODO_TITLE" },
+        { "id": "l03s04", "title": "TODO_TITLE" },
+        { "id": "l03s05", "title": "TODO_TITLE" },
+        { "id": "l03s06", "title": "TODO_TITLE" },
+        { "id": "l03s07", "title": "TODO_TITLE" },
+        { "id": "l03s08", "title": "TODO_TITLE" }
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Endocrinology & Hormonal Feedback",
+      "slots": [
+        { "id": "l04s01", "title": "TODO_TITLE" },
+        { "id": "l04s02", "title": "TODO_TITLE" },
+        { "id": "l04s03", "title": "TODO_TITLE" },
+        { "id": "l04s04", "title": "TODO_TITLE" },
+        { "id": "l04s05", "title": "TODO_TITLE" },
+        { "id": "l04s06", "title": "TODO_TITLE" },
+        { "id": "l04s07", "title": "TODO_TITLE" },
+        { "id": "l04s08", "title": "TODO_TITLE" }
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Cardiovascular & Exercise Physiology",
+      "slots": [
+        { "id": "l05s01", "title": "TODO_TITLE" },
+        { "id": "l05s02", "title": "TODO_TITLE" },
+        { "id": "l05s03", "title": "TODO_TITLE" },
+        { "id": "l05s04", "title": "TODO_TITLE" },
+        { "id": "l05s05", "title": "TODO_TITLE" },
+        { "id": "l05s06", "title": "TODO_TITLE" },
+        { "id": "l05s07", "title": "TODO_TITLE" },
+        { "id": "l05s08", "title": "TODO_TITLE" }
+      ]
+    },
+    {
+      "index": 6,
+      "title": "Musculoskeletal Biomechanics & Recovery",
+      "slots": [
+        { "id": "l06s01", "title": "TODO_TITLE" },
+        { "id": "l06s02", "title": "TODO_TITLE" },
+        { "id": "l06s03", "title": "TODO_TITLE" },
+        { "id": "l06s04", "title": "TODO_TITLE" },
+        { "id": "l06s05", "title": "TODO_TITLE" },
+        { "id": "l06s06", "title": "TODO_TITLE" },
+        { "id": "l06s07", "title": "TODO_TITLE" },
+        { "id": "l06s08", "title": "TODO_TITLE" }
+      ]
+    },
+    {
+      "index": 7,
+      "title": "Organic & Biochemistry Foundations",
+      "slots": [
+        { "id": "l07s01", "title": "TODO_TITLE" },
+        { "id": "l07s02", "title": "TODO_TITLE" },
+        { "id": "l07s03", "title": "TODO_TITLE" },
+        { "id": "l07s04", "title": "TODO_TITLE" },
+        { "id": "l07s05", "title": "TODO_TITLE" },
+        { "id": "l07s06", "title": "TODO_TITLE" },
+        { "id": "l07s07", "title": "TODO_TITLE" },
+        { "id": "l07s08", "title": "TODO_TITLE" }
+      ]
+    },
+    {
+      "index": 8,
+      "title": "Modulus Functions & Graphs",
+      "slots": [
+        { "id": "l08s01", "title": "TODO_TITLE" },
+        { "id": "l08s02", "title": "TODO_TITLE" },
+        { "id": "l08s03", "title": "TODO_TITLE" },
+        { "id": "l08s04", "title": "TODO_TITLE" },
+        { "id": "l08s05", "title": "TODO_TITLE" },
+        { "id": "l08s06", "title": "TODO_TITLE" },
+        { "id": "l08s07", "title": "TODO_TITLE" },
+        { "id": "l08s08", "title": "TODO_TITLE" }
+      ]
+    },
+    {
+      "index": 9,
+      "title": "Gaussian Elimination & Linear Systems",
+      "slots": [
+        { "id": "l09s01", "title": "TODO_TITLE" },
+        { "id": "l09s02", "title": "TODO_TITLE" },
+        { "id": "l09s03", "title": "TODO_TITLE" },
+        { "id": "l09s04", "title": "TODO_TITLE" },
+        { "id": "l09s05", "title": "TODO_TITLE" },
+        { "id": "l09s06", "title": "TODO_TITLE" },
+        { "id": "l09s07", "title": "TODO_TITLE" },
+        { "id": "l09s08", "title": "TODO_TITLE" }
+      ]
+    },
+    {
+      "index": 10,
+      "title": "Combinatorics & Probability",
+      "slots": [
+        { "id": "l10s01", "title": "TODO_TITLE" },
+        { "id": "l10s02", "title": "TODO_TITLE" },
+        { "id": "l10s03", "title": "TODO_TITLE" },
+        { "id": "l10s04", "title": "TODO_TITLE" },
+        { "id": "l10s05", "title": "TODO_TITLE" },
+        { "id": "l10s06", "title": "TODO_TITLE" },
+        { "id": "l10s07", "title": "TODO_TITLE" },
+        { "id": "l10s08", "title": "TODO_TITLE" }
+      ]
+    },
+    {
+      "index": 11,
+      "title": "Scientific English & Technical Reading",
+      "slots": [
+        { "id": "l11s01", "title": "TODO_TITLE" },
+        { "id": "l11s02", "title": "TODO_TITLE" },
+        { "id": "l11s03", "title": "TODO_TITLE" },
+        { "id": "l11s04", "title": "TODO_TITLE" },
+        { "id": "l11s05", "title": "TODO_TITLE" },
+        { "id": "l11s06", "title": "TODO_TITLE" },
+        { "id": "l11s07", "title": "TODO_TITLE" },
+        { "id": "l11s08", "title": "TODO_TITLE" }
+      ]
+    },
+    {
+      "index": 12,
+      "title": "French for Sports Science & Clinical Context",
+      "slots": [
+        { "id": "l12s01", "title": "TODO_TITLE" },
+        { "id": "l12s02", "title": "TODO_TITLE" },
+        { "id": "l12s03", "title": "TODO_TITLE" },
+        { "id": "l12s04", "title": "TODO_TITLE" },
+        { "id": "l12s05", "title": "TODO_TITLE" },
+        { "id": "l12s06", "title": "TODO_TITLE" },
+        { "id": "l12s07", "title": "TODO_TITLE" },
+        { "id": "l12s08", "title": "TODO_TITLE" },
+        { "id": "l12s09", "title": "TODO_TITLE" }
+      ]
+    }
+  ]
+}

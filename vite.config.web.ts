@@ -51,6 +51,9 @@ export default defineConfig(({ mode }) => {
     server: {
       port: Number(process.env.PORT) || 5173,
       open: false,
+      // Dev-only: arena preview serves this port under a dynamic sandbox
+      // subdomain, so the host allowlist must not reject it.
+      allowedHosts: true,
       proxy: env.VITE_PROXY_URL
         ? {
             '/api': {

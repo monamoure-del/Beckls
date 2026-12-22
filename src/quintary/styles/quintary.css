@@ -1,0 +1,740 @@
+/* ========= Copyright 2025-2026 @ Eigent.ai All Rights Reserved. ========= */
+/* Licensed under the Apache License, Version 2.0 (the "License"); */
+/* you may not use this file except in compliance with the License. */
+/* You may obtain a copy of the License at */
+/*     http://www.apache.org/licenses/LICENSE-2.0 */
+/* ========= Copyright 2025-2026 @ Eigent.ai All Rights Reserved. ========= */
+
+/*
+ * Quintary shell styles. Scoped entirely under .q-root — no global element
+ * rules, no Eigent token edits. Raw hex lives only in branding/palette.css.
+ * Frosted-glass sidebar + chat surfaces sit over the active wallpaper and
+ * keep text at >= 4.5:1 contrast via --q-text / --q-text-muted.
+ */
+
+.q-root {
+  position: fixed;
+  inset: 0;
+  z-index: 40000;
+  font-family: var(--font-text, system-ui, sans-serif);
+  color: var(--q-text);
+  pointer-events: none;
+}
+
+.q-root * {
+  box-sizing: border-box;
+}
+
+.q-shell {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 224px 1fr auto;
+  pointer-events: auto;
+  background: var(--q-scrim);
+}
+
+/* ---------- Left sidebar: frosted glass over the wallpaper ---------- */
+.q-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  background: linear-gradient(
+    180deg,
+    var(--q-glass-red),
+    var(--q-glass-tint) 42%
+  );
+  backdrop-filter: blur(var(--q-glass-blur)) saturate(1.1);
+  -webkit-backdrop-filter: blur(var(--q-glass-blur)) saturate(1.1);
+  border-right: 1px solid var(--q-hairline);
+  overflow-y: auto;
+}
+
+.q-brand {
+  font-family: var(--font-code, ui-monospace, monospace);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--q-text);
+  padding: 6px 8px 10px;
+  border-bottom: 1px solid var(--q-hairline);
+  margin-bottom: 6px;
+}
+
+.q-brand small {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  color: var(--q-text-faint);
+  margin-top: 4px;
+}
+
+.q-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.q-nav-item,
+.q-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--q-text-muted);
+  font-family: var(--font-code, ui-monospace, monospace);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-align: left;
+  cursor: pointer;
+}
+
+.q-nav-item:hover,
+.q-nav-link:hover {
+  background: rgba(244, 241, 240, 0.06);
+  color: var(--q-text);
+}
+
+.q-nav-item:focus-visible,
+.q-nav-link:focus-visible {
+  outline: 2px solid var(--q-focus);
+  outline-offset: 2px;
+}
+
+.q-nav-item[aria-current='page'],
+.q-nav-link[aria-current='page'],
+.q-nav-link.q-nav-active {
+  background: rgba(127, 29, 29, 0.32);
+  border-color: rgba(217, 160, 160, 0.45);
+  color: var(--q-text);
+}
+
+/* Brand block helpers (QuintaryRoot sidebar). */
+.q-eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--q-text-faint);
+}
+
+.q-wordmark {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  color: var(--q-text);
+}
+
+.q-nav-hud {
+  font-size: 9px;
+  color: var(--q-text-faint);
+  letter-spacing: 0.1em;
+}
+
+.q-sidebar-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--q-hairline);
+  font-family: var(--font-code, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--q-text-faint);
+}
+
+/* ---------- Main content ---------- */
+.q-main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: rgba(9, 9, 13, 0.55);
+}
+
+.q-hud-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  font-family: var(--font-code, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--q-text-faint);
+  border-bottom: 1px solid var(--q-hairline);
+  background: rgba(5, 5, 7, 0.62);
+  user-select: none;
+}
+
+.q-hud-bar strong {
+  color: var(--q-ember);
+  font-weight: 600;
+}
+
+.q-panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.q-panel-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.q-panel-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.q-panel-scroll::-webkit-scrollbar-thumb {
+  background: rgba(244, 241, 240, 0.18);
+  border-radius: 4px;
+}
+.q-panel-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- Buttons / fields ---------- */
+.q-btn {
+  font-family: var(--font-code, ui-monospace, monospace);
+  font-size: 12px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--q-hairline);
+  background: rgba(244, 241, 240, 0.06);
+  color: var(--q-text);
+  cursor: pointer;
+  letter-spacing: 0.04em;
+}
+
+.q-btn:hover {
+  background: rgba(127, 29, 29, 0.4);
+  border-color: rgba(217, 160, 160, 0.5);
+}
+
+.q-btn:focus-visible {
+  outline: 2px solid var(--q-focus);
+  outline-offset: 2px;
+}
+
+.q-btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.q-btn-primary {
+  background: var(--q-oxblood);
+  border-color: var(--q-ember);
+}
+
+.q-btn-primary:hover {
+  background: rgba(127, 29, 29, 0.85);
+}
+
+.q-input,
+.q-textarea {
+  width: 100%;
+  font-family: var(--font-code, ui-monospace, monospace);
+  font-size: 13px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--q-hairline);
+  background: rgba(5, 5, 7, 0.7);
+  color: var(--q-text);
+}
+
+.q-input:focus-visible,
+.q-textarea:focus-visible {
+  outline: 2px solid var(--q-focus);
+  outline-offset: 1px;
+}
+
+.q-input::placeholder,
+.q-textarea::placeholder {
+  color: var(--q-text-faint);
+}
+
+/* ---------- Love chat ---------- */
+.q-chat {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.q-chat-log {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: rgba(5, 5, 7, 0.42);
+}
+
+.q-msg {
+  max-width: 76ch;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.q-msg-user {
+  align-self: flex-end;
+  background: rgba(127, 29, 29, 0.42);
+  border: 1px solid rgba(217, 160, 160, 0.35);
+  color: var(--q-text);
+}
+
+.q-msg-love {
+  align-self: flex-start;
+  background: rgba(9, 9, 13, 0.88);
+  border: 1px solid var(--q-hairline);
+  color: var(--q-text);
+}
+
+.q-msg-meta {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-code, ui-monospace, monospace);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--q-text-faint);
+}
+
+.q-chat-composer {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--q-hairline);
+  background: rgba(5, 5, 7, 0.72);
+}
+
+.q-chat-composer .q-input {
+  flex: 1;
+}
+
+/* ---------- Cards / lists (lessons, vault, keys) ---------- */
+.q-card {
+  border: 1px solid var(--q-hairline);
+  border-radius: 12px;
+  background: rgba(9, 9, 13, 0.82);
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+.q-card h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--q-text);
+}
+
+.q-card p {
+  margin: 4px 0;
+  font-size: 12px;
+  color: var(--q-text-muted);
+  line-height: 1.5;
+}
+
+.q-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.q-tag {
+  font-family: var(--font-code, ui-monospace, monospace);
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 160, 160, 0.4);
+  color: var(--q-ember);
+}
+
+.q-todo {
+  color: var(--q-ember);
+  font-family: var(--font-code, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.q-seedlock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-code, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--q-ember);
+  border: 1px dashed rgba(217, 160, 160, 0.55);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+
+/* ---------- Right drawer (collapsed by default) ---------- */
+.q-drawer {
+  display: none;
+  flex-direction: column;
+  width: 360px;
+  max-width: 46vw;
+  border-left: 1px solid var(--q-hairline);
+  background: rgba(5, 5, 7, 0.92);
+  backdrop-filter: blur(var(--q-glass-blur));
+  -webkit-backdrop-filter: blur(var(--q-glass-blur));
+}
+
+.q-drawer.q-drawer-open {
+  display: flex;
+}
+
+.q-drawer-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 8px 8px 0;
+  border-bottom: 1px solid var(--q-hairline);
+}
+
+.q-drawer-tab {
+  flex: 1;
+  font-family: var(--font-code, ui-monospace, monospace);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  padding: 8px 4px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--q-text-faint);
+  cursor: pointer;
+}
+
+.q-drawer-tab[aria-selected='true'] {
+  color: var(--q-ember);
+  border-bottom-color: var(--q-ember);
+}
+
+.q-drawer-tab:focus-visible {
+  outline: 2px solid var(--q-focus);
+  outline-offset: -2px;
+}
+
+.q-drawer-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px;
+}
+
+.q-drawer-toggle {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  font-family: var(--font-code, ui-monospace, monospace);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  padding: 14px 5px;
+  border: 1px solid var(--q-hairline);
+  border-right: none;
+  border-radius: 8px 0 0 8px;
+  background: rgba(5, 5, 7, 0.88);
+  color: var(--q-text-muted);
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 1;
+}
+
+.q-drawer-toggle:hover {
+  color: var(--q-ember);
+  border-color: rgba(217, 160, 160, 0.5);
+}
+
+.q-drawer-toggle:focus-visible {
+  outline: 2px solid var(--q-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Launcher (no boot animation — direct entry) ---------- */
+.q-launcher {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 40001;
+  pointer-events: auto;
+  font-family: var(--font-code, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 160, 160, 0.55);
+  background: rgba(5, 5, 7, 0.92);
+  color: var(--q-ember);
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(5, 5, 7, 0.6);
+}
+
+.q-launcher:hover {
+  background: rgba(69, 10, 10, 0.9);
+}
+
+.q-launcher:focus-visible {
+  outline: 2px solid var(--q-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- 3D / canvas hosts ---------- */
+.q-canvas-host {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--q-void);
+}
+
+.q-canvas-host canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.q-canvas-overlay {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 320px;
+  z-index: 2;
+}
+
+.q-fallback-2d {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  font-family: var(--font-code, ui-monospace, monospace);
+  font-size: 12px;
+  color: var(--q-text-muted);
+  background: var(--q-void);
+}
+
+/* ---------- Diff preview (seedLock) ---------- */
+.q-diff {
+  font-family: var(--font-code, ui-monospace, monospace);
+  font-size: 11px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  border: 1px solid var(--q-hairline);
+  border-radius: 8px;
+  padding: 10px;
+  background: rgba(5, 5, 7, 0.8);
+  color: var(--q-text-muted);
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.q-diff .q-diff-add {
+  color: #9fd8a4; /* ds:allow-hardcoded-color diff rendering */
+}
+.q-diff .q-diff-del {
+  color: var(--q-ember);
+}
+
+/* ---------- Side chat (drawer) ---------- */
+.q-side-chat {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  gap: 8px;
+}
+
+.q-side-chat-log {
+  flex: 1;
+  min-height: 120px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.q-side-msg {
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 6px 9px;
+  border-radius: 8px;
+  white-space: pre-wrap;
+}
+
+.q-side-msg-user {
+  align-self: flex-end;
+  background: rgba(127, 29, 29, 0.4);
+  border: 1px solid rgba(217, 160, 160, 0.3);
+}
+
+.q-side-msg-bot {
+  align-self: flex-start;
+  background: rgba(9, 9, 13, 0.9);
+  border: 1px solid var(--q-hairline);
+  color: var(--q-text-muted);
+}
+
+/* ---------- Browser tab ---------- */
+.q-browser-frame {
+  width: 100%;
+  flex: 1;
+  min-height: 260px;
+  border: 1px solid var(--q-hairline);
+  border-radius: 8px;
+  background: var(--q-void);
+}
+
+.q-browser-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.q-browser-bar .q-input {
+  flex: 1;
+}
+
+/* ---------- Wallpaper layer ---------- */
+.q-wallpaper {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: var(--q-wallpaper-opacity);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.q-wallpaper canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.q-wallpaper-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Pause all offscreen / hidden-tab animation from one switch. */
+.q-root[data-q-paused='true'] .q-wallpaper,
+.q-root[data-q-paused='true'] .q-wallpaper canvas {
+  animation-play-state: paused !important;
+}
+
+.q-muted-note {
+  font-size: 11px;
+  color: var(--q-text-faint);
+  font-family: var(--font-code, ui-monospace, monospace);
+  line-height: 1.6;
+}
+
+.q-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.q-field label {
+  font-family: var(--font-code, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--q-text-muted);
+}
+
+.q-error-banner {
+  border: 1px solid rgba(217, 160, 160, 0.55);
+  background: rgba(69, 10, 10, 0.5);
+  color: var(--q-text);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-family: var(--font-code, ui-monospace, monospace);
+  font-size: 11px;
+  margin-bottom: 10px;
+}
+
+/* ---------- Hover tooltip (Graph3D picking) ---------- */
+.q-tooltip {
+  position: absolute;
+  z-index: 3;
+  max-width: 280px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--q-hairline);
+  background: rgba(5, 5, 7, 0.94);
+  color: var(--q-text);
+  font-family: var(--font-code, ui-monospace, monospace);
+  font-size: 11px;
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+/* ---------- Theme tab (Create Your Theme) ---------- */
+.q-theme-preview {
+  border: 1px solid var(--q-hairline);
+  border-radius: 12px;
+  padding: 16px;
+  min-height: 88px;
+}
+
+.q-theme-chip {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid;
+  font-family: var(--font-code, ui-monospace, monospace);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--q-text);
+}
+
+/* ---------- Wallpaper media fallback (image kind) ---------- */
+.q-wallpaper-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+/* ---------- Side chat typing cursor ---------- */
+.q-cursor {
+  color: var(--q-ember);
+  animation: q-blink 1.1s steps(2, start) infinite;
+}
+
+@keyframes q-blink {
+  50% {
+    opacity: 0;
+  }
+}

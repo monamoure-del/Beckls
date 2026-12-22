@@ -18,7 +18,8 @@ import AppRoutes from '@/routers/index';
 import { stackClientApp } from '@/stack/client';
 import { StackProvider, StackTheme } from '@stackframe/react';
 import { QueryClientProvider } from '@tanstack/react-query';
-import React, { useEffect } from 'react';
+import React, { lazy, Suspense, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { AppCommandProvider } from './components/Layout/AppCommandProvider';
 import { WindowCloseProvider } from './components/Layout/WindowCloseProvider';
@@ -35,6 +36,13 @@ import { useInstallationStore } from './store/installationStore';
 import { useUsageNotices } from '@/hooks/useUsageNotices';
 
 const HAS_STACK_KEYS = hasStackKeys();
+
+// ---- Quintary integration seam (spec §8: the ONE mount point) -----------
+// Everything under src/quintary/ stays behind this lazy import; no other
+// application file imports from src/quintary/ except tests and this block.
+// The host page owns the #quintary-root-mount element in index.html.
+const QuintaryRoot = lazy(() => import('./quintary/QuintaryRoot'));
+const QUINTARY_MOUNT_ID = 'quintary-root-mount';
 
 /** Work the app starts on its own; only one window runs it. */
 function BackgroundWork({
@@ -125,15 +133,32 @@ function App() {
     );
   };
 
+  // Quintary integration seam: mount once, only when the host page
+  // provides the #quintary-root-mount element (single seam, §8).
+  const quintaryMount =
+    typeof document !== 'undefined'
+      ? document.getElementById(QUINTARY_MOUNT_ID)
+      : null;
+
   return renderWrapper(
-    <AppCommandProvider>
-      <WindowCloseProvider>
-        {isBackgroundWorkOwner ? (
-          <BackgroundWork token={token} isBackendReady={isBackendReady} />
-        ) : null}
-        <AppRoutes />
-      </WindowCloseProvider>
-    </AppCommandProvider>
+    <>
+      <AppCommandProvider>
+        <WindowCloseProvider>
+          {isBackgroundWorkOwner ? (
+            <BackgroundWork token={token} isBackendReady={isBackendReady} />
+          ) : null}
+          <AppRoutes />
+        </WindowCloseProvider>
+      </AppCommandProvider>
+      {quintaryMount
+        ? createPortal(
+            <Suspense fallback={null}>
+              <QuintaryRoot />
+            </Suspense>,
+            quintaryMount
+          )
+        : null}
+    </>
   );
 }
 

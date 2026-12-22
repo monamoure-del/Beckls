@@ -53,6 +53,14 @@ auto_include_routers(router, "", "app/domains")
 auto_include_routers(router, "", "app/api")
 api.include_router(router, prefix=f"{prefix}/v1")
 
+# ---- Quintary integration seam (spec §8: the ONE server mount point) -----
+# Everything under server/quintary/ stays behind this import; no other
+# Eigent server file references it. Deleting this block + server/quintary/
+# detaches the sub-system (the client seam lives in src/App.tsx).
+from quintary.router import router as quintary_router  # noqa: E402
+
+api.include_router(quintary_router, prefix=f"{prefix}/v1")
+
 # Server version — read once at import time so it reflects the running code
 try:
     SERVER_VERSION = pkg_version("Eigent")
